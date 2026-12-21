@@ -1,6 +1,6 @@
 # TLMI-AI Decisions
 
-Gate G0 decisions were closed on **2026-10-19** by adopting the TDMS answer. TLMI does not invent its own. Full TDMS text: lheiiyy/TDMS `docs/DECISIONS.md` and `docs/BUSINESS-RULES.md`.
+Gate G0 decisions were closed on **2026-10-19** by adopting the TDMS answer. Since **2026-12-21** TLMI-AI is a standalone app (Leo): the adopted answers below stay, and open items are decided by Leo for TLMI without waiting for TDMS. Full TDMS text: lheiiyy/TDMS `docs/DECISIONS.md` and `docs/BUSINESS-RULES.md`.
 
 ## Adopted from TDMS (closed 2026-10-19)
 
@@ -60,9 +60,9 @@ Limit L-2 (review sheet): the review tabs are written one after another, each as
 | ~~Anonymous sign-in calls take the script lock and write a failed-sign-in audit row each.~~ **Closed** by Phase 2 design §4.2: an unknown employee ID takes no lock and writes no row; the pause is counted per user; failed-sign-in audit rows are capped at 50 per user per day. | Reviewer finding on PR #5 (minor). | Done in part 2A (pull request E). |
 | The import review does not compare with the hand-kept SUMMARY tab of the legacy copy. | The layout of that tab is not specified, and comparing would need a guess. | Leo or the Reviewer describes the layout; then `summary` gets the difference rows. |
 
-## Open in TDMS (TLMI takes the TDMS answer)
+## Open items (Leo decides for TLMI; the interim stands until then)
 
-| Item | TDMS reference | Interim in TLMI |
+| Item | TDMS reference (history) | Interim in TLMI |
 | --- | --- | --- |
 | Extension limit | CFG-047, CD-11 | Extending is blocked until Admin sets the limit in the app (Leo, 2026-10-21: no code change needed). |
 | When probation starts: at enrollment, or when the fifth entry grade is saved | WF-002 step 2 (§11) | Interim X-2: probation starts when the last required entry grade is saved. |

@@ -1,7 +1,7 @@
 # STATUS
 
 **Phase:** 2, Team Leader workflow (Phase 1 gate G1 checks are Leo's, on TEST). Gate G0 is passed.
-**Last updated:** 2026-10-23
+**Last updated:** 2026-12-21
 
 ## Done
 
@@ -20,6 +20,26 @@
 - Admin sets the extension limit (CFG-047) and the quit reasons (CFG-018) in the app; until then Extend is not offered and Quit has no reasons.
 - Gate G1 checks ([docs/G1-CHECKLIST.md](G1-CHECKLIST.md)) and the timing and number-format checks on TEST are Leo's. Nothing is deployed.
 - Merged branches could not be deleted from the Code session; Leo can delete them on GitHub.
+
+## Stopgap check (2026-12-21)
+
+Leo wants TLMI-AI used as a temporary Team Leader app until the TDMS module exists, and asked for it to stand alone first (done in this change: docs only, no code tie to TDMS existed).
+
+Checked in Node with the fake Google services, on an in-memory copy of the live MASTER_LOG (308 rows), UNIFORM_LOG (44 rows) and SETTINGS read on 2026-12-21. The original sheet was only read. No real data is in the repository.
+
+- `npm test`: 492 pass, 0 fail. Browser tests (`npm run e2e`) not run: they need Playwright installed.
+- Seed and import review run. Review sheet: 305 persons to confirm, 1 possible duplicate, 131 name mappings, 73 bad values, 396 uniform split rows.
+- The copy's SETTINGS lists 35 NCR stores; MASTER_LOG and UNIFORM_LOG use 73 more. They must be added to the store list before the import, or those rows stay unmapped.
+- With every proposal accepted (test only): 306 rows READY, 2 NOT READY (one blank mother store, one person not confirmed). Commit in 4 rounds; reconciliation counts agree: 166 Certified, 35 Promoted, 47 Probationary, 32 Quit, 13 Extended, 13 Failed (4 of them Disqualified).
+- Flows on the imported data work: enroll, five entry grades (deadline = entry + 3 months), certification check, certify, promote (Supervisor only), extend after a failing check, quit, history.
+- Blocked until Admin sets them, as designed: quit reasons (CFG-018) and extension limit (CFG-047).
+- Not in the app yet: uniform transactions (no `uniform_transactions` table; UNIFORM_LOG and the "Uniform Release" column are not imported), dashboard and reports.
+
+## Before going live (owner steps)
+
+1. SETUP.md sections 1 to 3 on TEST, with a fresh dated copy of the legacy sheet and the added stores.
+2. Gate G1 and G2 checks, import rehearsal on TEST, then the LIVE script project by hand.
+3. After the LIVE import, new Team Leaders go into the app only; MASTER_LOG becomes read-only.
 
 ## Next
 

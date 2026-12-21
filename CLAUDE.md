@@ -2,6 +2,8 @@
 
 TLMI-AI is the Team Leader Monitoring app (Google Apps Script web app on a Google Sheet database). Full plan: [docs/PLAN.md](docs/PLAN.md).
 
+**Standalone (Leo, 2026-12-21).** TLMI-AI is its own app, separate from the TDMS projects. It reads no TDMS repository, sheet, setting or service, and nothing in TDMS reads it. Its only data sources are its own `TLMI_DB`, the dated copy of the legacy sheet and the review sheet (Script Properties). Open questions are decided by Leo for TLMI; TLMI does not wait for a TDMS answer. TDMS references in older docs are history. TDMS may import TLMI data later (TDMS PH-12), which is why the names below stay as they are.
+
 ## Every session
 
 1. Confirm the repository is `lheiiyy/TLMI-AI`. If not, stop.
@@ -26,9 +28,9 @@ UI (src/client/*.html)
 - The UI calls only `api.js`. `api.js` calls only server services. Services call only the repository. **Only the repository calls `SpreadsheetApp`.** Nothing else touches the sheet.
 - Moving to the TDMS full stack must mean rewriting only the repository and the transport inside `api.js`. **Every server call checks the caller's role.** Hiding a button is not security.
 
-## Names are TDMS names (do not invent new ones)
+## Names stay TDMS-compatible (do not invent new ones)
 
-Source: lheiiyy/TDMS `docs/DATA-MODEL.md` (§2 IDs, §8) and `docs/API-CONTRACT.md` (§8.9).
+Kept so a later TDMS import needs no renaming. This is a naming convention only: TLMI does not depend on the TDMS repository. Original source: lheiiyy/TDMS `docs/DATA-MODEL.md` (§2 IDs, §8) and `docs/API-CONTRACT.md` (§8.9).
 
 | Table | ID prefix | TDMS entity |
 | --- | --- | --- |
