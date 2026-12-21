@@ -2,7 +2,7 @@
 
 Team Leader Monitoring for the Angel's Pizza Team Leader program (Training and Development Department).
 
-TLMI-AI is a web app that replaces the "[sys] Team leader Monitoring" spreadsheet. It runs as a Google Apps Script web app on a separate Google Sheet database (`TLMI_DB`). It is standalone now and uses the TDMS Team Leader rules, IDs, table names and `tl.*` API names, so its data can move into TDMS phase PH-12 later without rework.
+TLMI-AI is a web app that replaces the "[sys] Team leader Monitoring" spreadsheet. It runs as a Google Apps Script web app on a separate Google Sheet database (`TLMI_DB`). It is a standalone app, separate from the TDMS projects (Leo, 2026-12-21): it reads no TDMS repository, sheet or service. Its table names, IDs and `tl.*` API names stay TDMS-compatible only so its data can be imported into TDMS phase PH-12 later without rework.
 
 ## Status
 

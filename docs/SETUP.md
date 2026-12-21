@@ -7,7 +7,7 @@ No sheet ID, script ID, password, token or e-mail address is written in this fil
 ## What you need
 
 - Node 22 and git on your computer, and this repository cloned.
-- The Google account that owns the scripts and the sheets (TDMS decision D069).
+- The Google account that owns the scripts and the sheets.
 - The spreadsheets in the Drive folder "TLMI-AI": the empty database sheets for DEV and TEST, the copy of the legacy sheet with its `SEED_OFFICERS` tab, and the review sheet.
 
 ## 1. Tools
