@@ -84,7 +84,7 @@ const LockGuard = {
 
 const Hasher = {
   // Stored inside every hash, so a later change never breaks old hashes. Chosen by a measurement on TEST (plan Task 2).
-  DEFAULT_ITERATIONS: 10000,
+  DEFAULT_ITERATIONS: 4000,
   newSalt() { return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); },
   _hex(bytes) {
     let s = '';

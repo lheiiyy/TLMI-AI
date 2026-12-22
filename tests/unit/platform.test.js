@@ -96,3 +96,10 @@ test('hash passes only byte arrays to the HMAC call and matches an independent c
   for (let i = 1; i < 3; i++) h = crypto.createHmac('sha256', key).update(h).digest();
   assert.equal(H.hash('s3cret', 'salt1', 'pep', 3), 'hmac-sha256$3$' + h.toString('hex'));
 });
+
+test('the default iteration count is the TEST measurement: 4000 (SETUP.md section 5)', () => {
+  // measureHash on TEST, 2026-12-21: 1000 iterations 438 ms, 10000 iterations 5309 ms.
+  // 4000 is about 1.75 s, under the 2 s limit and above the 1000 floor.
+  const { g } = loadServer();
+  assert.equal(g('Hasher').DEFAULT_ITERATIONS, 4000);
+});

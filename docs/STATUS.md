@@ -15,6 +15,9 @@
 - Phase 2 pull request H merged (#33 `8e13842`; issue #31, plan Tasks 15 to 18): proposed name parts and decision words in the import review; `import.validate`, `import.get`, `import.rows.list`, `import.rows.skip`, `import.commit` (Admin only) with chunked, idempotent commit and reconciliation; the Legacy import screen; [docs/G2-CHECKLIST.md](G2-CHECKLIST.md); the rehearsal and LIVE steps in [docs/SETUP.md](SETUP.md) section 9. A certification grade with no DATE CERTIFIED is not imported and gives the warning `CERT_GRADE_NO_DATE` (spec §10.5, Reviewer's decision on #33).
 - Issue #36 in review: `tools/deploy.js` starts `npm` and `clasp` through a shell on Windows and reports a command that could not start (pull request `fix/deploy-windows-shell`, `merge:leo`).
 
+- Docs pull request #39 merged (`79e9202`): TLMI-AI stands alone, separate from TDMS.
+- TEST setup (2026-12-21): the built files of `79e9202` were copied into the TLMI TEST project through the Apps Script editor (Leo's choice, no clasp). `setup`, `initSecrets` and `measureHash` ran on TEST. measureHash: 1,000 iterations 438 ms, 10,000 iterations 5,309 ms, so `Hasher.DEFAULT_ITERATIONS` is 4000 (this change). Next on TEST: copy the new `Platform.gs`, then `initFirstAdmin`, `checkConfig`, the web app deployment and the smoke test.
+
 ## Open items
 
 - Before deploying E: the `users` tab of an existing database needs four new columns ([docs/SETUP.md](SETUP.md) section 3).
