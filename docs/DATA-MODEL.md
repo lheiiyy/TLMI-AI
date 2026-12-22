@@ -27,7 +27,7 @@ Table names, columns and ID prefixes follow lheiiyy/TDMS `docs/DATA-MODEL.md` (Â
 | M3 | `assessments` | `ASM-2026-000001` | APP | subject_type (TL_ENROLLMENT), subject_id, component_id, score, assessed_on, assessed_by, supersedes_id, correction_reason | ENT-043, D072 |
 | M3 | `tl_extensions` | `TLX-` | APP | tl_enrollment_id, extension_no, old_deadline, new_deadline, reason | ENT-061 |
 | M3 | `tl_certifying_officers` | `TLO-` | APP | tl_enrollment_id, user_id | ENT-062 |
-| M4 | `uniform_transactions` | `UNF-` | APP | tl_enrollment_id, type (receive, issue, return), item, size, qty, dr_no, txn_date, user_id | ENT-063, D072 |
+| M4 | `uniform_transactions` | `UNF-` | APP | tl_enrollment_id, type (receive, issue, return, void), item, size, qty, dr_no, txn_date, user_id, remarks, source (APP, LEGACY_IMPORT, OPENING_COUNT), import_row_id, supersedes_id, correction_reason | ENT-063, D072; `void` and `source` are TLMI additions (Phase 3 spec) |
 | M6 | `tl_summary` | none | cache | store, status, batch, count, refreshed_at | TLMI only; rebuilt by trigger, not migrated |
 | M7 | `status_history`, `record_history` | `HIS-` | APP | entity, entity_id, field, old_value, new_value, user_id, at | ENT-118, D048 |
 | M7 | `audit_log` | `AUD-000000` | APP | action, entity, user_id, at | ENT-117 |
@@ -39,6 +39,6 @@ TL History (every status, grade, deadline, extension, officer, store, station, u
 ## Notes
 
 - A grade is never edited. A correction is a new `assessments` row linked by `supersedes_id` with a required reason; the latest row in the chain counts (ENT-043, D072).
-- Stock on hand by size is computed as received minus issued plus returned. A repeated DR number, item and size warns, it does not block (ENT-063, D072).
+- Stock on hand by size is computed as received minus issued plus returned, from that size's latest opening count (a `receive` row with source `OPENING_COUNT`). A wrong row is cancelled by a `void` row that names it in `supersedes_id`; cancelled rows and `void` rows never count. A repeated DR number, item and size warns, it does not block (ENT-063, D072).
 - Legacy final grades are kept as legacy values because legacy records have no feedback score and cannot be recomputed (D053).
 - Re-enrollment is a new `tl_enrollments` row for the same `person_id` (RULE-100).

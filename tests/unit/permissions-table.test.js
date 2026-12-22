@@ -87,6 +87,7 @@ const EXPECTED = {
   'users.reactivate': ['A'],
   'users.resetPassword': ['A'],
   'users.update': ['A'],
+  'uniform.formCheck': ['O', 'S', 'M', 'Sr', 'A'],
   'uniform.notReturned': ['O', 'S', 'M', 'Sr', 'A'],
   'uniform.receive': ['O', 'S', 'M', 'Sr', 'A'],
   'uniform.stock': ['O', 'S', 'M', 'Sr', 'A'],

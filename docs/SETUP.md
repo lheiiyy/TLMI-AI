@@ -35,6 +35,7 @@ In each project open Project settings, then Script Properties, and add these. Us
 | `TLMI_DB_ID` | ID of that environment's `TLMI_DB` sheet |
 | `LEGACY_COPY_ID` | ID of the dated copy of the legacy sheet (never the original) |
 | `REVIEW_SHEET_ID` | ID of the review sheet |
+| `UNIFORM_FORM_SHEET_ID` | ID of the sheet that holds the `TL_UNIFORM_RESULT` tab of the TL Uniform Confirmation form (Phase 3 form check). The app only reads it. Optional: without it the Form check tab says the setting is missing |
 
 Add these only when you run the function that reads them. Each one is temporary and is removed by the function:
 
@@ -102,7 +103,7 @@ One smoke test on the deployed TEST app, with dummy data only, signed in by you:
 
 ## 9. Legacy import: rehearsal on TEST and the real run
 
-The Legacy import screen (Admin only) brings the legacy Team Leader records into the app. It uses the decisions written in the review sheet. It never guesses: a row without a decision stays "Not ready". It never writes to the legacy copy or to the review sheet, and it never imports uniforms in Phase 2.
+The Legacy import screen (Admin only) brings the legacy Team Leader records into the app. It uses the decisions written in the review sheet. It never guesses: a row without a decision stays "Not ready". It never writes to the legacy copy or to the review sheet. Uniforms are imported separately, in Phase 3 (section 10).
 
 ### Decision words in the review sheet
 
@@ -133,6 +134,15 @@ The commit asks for the date of the backup, and it must be today's date. This is
 ### If a commit stops
 
 A commit works in steps of 25 rows. If the data sheet is busy or the call ends early, the screen says how many rows remain; choose Continue the commit. Each row is committed exactly once, and a second commit of the same data creates nothing new. If the review sheet or the legacy copy changed since the check, the commit is refused: check the legacy rows again.
+
+## 10. Uniforms (Phase 3)
+
+The design is [specs/2026-12-21-phase-3-uniforms-design.md](../specs/2026-12-21-phase-3-uniforms-design.md).
+
+1. Run `setup` once after the Phase 3 code is pushed: it adds the `uniform_transactions` tab and changes no other tab. Run the seed again: it adds the uniform item (TL polo shirt) and the six sizes and skips what exists.
+2. **Legacy uniforms**, after the Team Leader import is committed (section 9): Admin opens Uniform import and chooses Check the uniform cells. Each part of a MASTER_LOG "Uniform Release" cell becomes one issue row. A UNIFORM_LOG row that matches a part only adds its date, DR number and issuer; a UNIFORM_LOG row with no matching part, and a part that cannot be read, wait as Not ready: skip them with a reason, and record a real one by hand on the TL record. A part such as `2XL` is read as 2 XLARGE with a note; skip it if the reading is wrong. Commit the ready rows. The pieces per size are reconciled when "in the cells" equals committed plus skipped.
+3. **Opening count**, on go-live day: an officer counts the shelf. On the Uniforms page, Stock tab, choose Record delivery once per size with the counted quantity, today's date and the Opening count box ticked. Stock for that size counts from that date; older rows stay as history.
+4. **Form check:** set `UNIFORM_FORM_SHEET_ID` (section 3). The Uniforms page, Form check tab, shows each form answer beside what the app records. Fix a difference on the TL record with Issue, Return or Void.
 
 ## Rolling back
 

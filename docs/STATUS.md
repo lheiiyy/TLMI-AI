@@ -34,7 +34,7 @@ Checked in Node with the fake Google services, on an in-memory copy of the live 
 - With every proposal accepted (test only): 306 rows READY, 2 NOT READY (one blank mother store, one person not confirmed). Commit in 4 rounds; reconciliation counts agree: 166 Certified, 35 Promoted, 47 Probationary, 32 Quit, 13 Extended, 13 Failed (4 of them Disqualified).
 - Flows on the imported data work: enroll, five entry grades (deadline = entry + 3 months), certification check, certify, promote (Supervisor only), extend after a failing check, quit, history.
 - Blocked until Admin sets them, as designed: quit reasons (CFG-018) and extension limit (CFG-047).
-- Not in the app yet: uniform transactions (no `uniform_transactions` table; UNIFORM_LOG and the "Uniform Release" column are not imported), dashboard and reports.
+- Not in the app yet at that check: uniform transactions (built in Phase 3 after it), dashboard and reports.
 
 ## Before going live (owner steps)
 
@@ -44,5 +44,5 @@ Checked in Node with the fake Google services, on an in-memory copy of the live 
 
 ## Next
 
-- Phase 3 uniforms: design and build plan merged on Leo's word (#41, merge commit `67a15a4`; branch `claude/phase-3-uniforms-design` left for Leo to delete). Pull request I (#42, Tasks 1 to 3: table, rules, service, permissions) merged on Leo's word, merge commit `b82169c`. J (#43, screens) and K (Task 5, legacy uniform import, `merge:leo`) in review; next L (form check, docs).
+- Phase 3 uniforms: design and build plan merged on Leo's word (#41, merge commit `67a15a4`; branch `claude/phase-3-uniforms-design` left for Leo to delete). Pull request I (#42, Tasks 1 to 3: table, rules, service, permissions) merged on Leo's word, merge commit `b82169c`. J (#43, screens), K (#44, legacy uniform import, `merge:leo`) and L (form check `uniform.formCheck`, setup and data-model docs, `merge:leo`) in review. After they merge: run `setup` and the seed on TEST, then SETUP.md section 10.
 - The rehearsal on TEST and gate G2 ([docs/G2-CHECKLIST.md](G2-CHECKLIST.md)). Deployment and the LIVE run are the owner's. The import runs before anybody enrolls a Team Leader in the app on that environment.

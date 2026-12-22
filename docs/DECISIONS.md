@@ -76,5 +76,5 @@ Limit L-2 (review sheet): the review tabs are written one after another, each as
 | --- | --- |
 | Meaning of the asterisk on stations such as "FOOD PREP*" | none (legacy sheet only) |
 | ~~CEBU TL tab: separate list or regional view of the same Team Leaders~~ **Closed** (P2-12): checked on 2026-10-21 against the dated copy, its 8 rows are all in MASTER_LOG with the same columns. It is a regional view and is not imported. | none (legacy sheet only) |
-| Which uniform items are tracked: polo shirts only, or more | ENT-063 (`item`) |
+| ~~Which uniform items are tracked: polo shirts only, or more~~ **Closed** (2026-12-22): Leo approved one item, TL polo shirt, with room for more in the `uniform_item` list ([Phase 3 design](../specs/2026-12-21-phase-3-uniforms-design.md) section 9). | ENT-063 (`item`) |
 | Appointment letter values (SIGNED, AGENCY, ON-GOING PROMOTION) | none (TLMI field `appointment_letter_status`) |
