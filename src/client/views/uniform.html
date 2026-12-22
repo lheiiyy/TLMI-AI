@@ -1,0 +1,26 @@
+<!-- Static structure of the Uniforms page (Phase 3 spec 2026-12-21 section 4). uniform.js fills the slots with textContent only. -->
+
+<template id="view-uniforms">
+  <section class="section" data-view="uniforms">
+    <header>
+      <h1>Uniforms</h1>
+    </header>
+    <div data-slot="message" role="status"></div>
+    <div class="tabs" role="tablist" aria-label="Uniform sections">
+      <button type="button" role="tab" data-utab="stock" aria-selected="true">Stock</button>
+      <button type="button" role="tab" data-utab="not-returned" aria-selected="false">Not returned</button>
+      <button type="button" role="tab" data-utab="form-check" aria-selected="false">Form check</button>
+    </div>
+    <div data-upane="stock">
+      <section class="block" data-slot="stock"></section>
+      <div class="actions"><button type="button" data-slot="receive">Record delivery</button></div>
+      <div data-slot="receive-form"></div>
+    </div>
+    <div data-upane="not-returned" hidden>
+      <section class="block" data-slot="not-returned"></section>
+    </div>
+    <div data-upane="form-check" hidden>
+      <section class="block" data-slot="form-check"><p class="count">Form check comes in a later update.</p></section>
+    </div>
+  </section>
+</template>

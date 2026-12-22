@@ -143,6 +143,13 @@ function seedTeamLeaders(env) {
     uow.update('tl_enrollments', mendoza, { status: 'Extended', deadline: next }, { expectedVersion: e0.row_version, actor: actor });
     g('TlService').statusChange(uow, ctx, e0, 'Extended', '2026-10-20', 'Needs a second course program');
   });
+  // Uniforms (Phase 3): an opening count for MEDIUM and LARGE, a delivery of SMALL, uniforms for Lim (Certified) and Ramos
+  // (Quit, not returned).
+  call('officer', 'uniform.receive', { item: 'TL polo shirt', size: 'MEDIUM', qty: 40, txn_date: '2026-08-01', opening: true });
+  call('officer', 'uniform.receive', { item: 'TL polo shirt', size: 'LARGE', qty: 30, txn_date: '2026-08-01', opening: true });
+  call('officer', 'uniform.receive', { item: 'TL polo shirt', size: 'SMALL', qty: 25, txn_date: '2026-08-15', dr_no: 'DEL-TEST-1' });
+  call('officer', 'tl.uniform.issue', { id: lim, item: 'TL polo shirt', size: 'LARGE', qty: 3, txn_date: '2026-08-10', dr_no: 'DR-TEST-100' });
+  call('officer', 'tl.uniform.issue', { id: ramos, item: 'TL polo shirt', size: 'MEDIUM', qty: 2, txn_date: '2026-09-01' });
   Object.keys(token).forEach((r) => env.handle({ v: 1, method: 'auth.signOut', params: {}, token: token[r] }));
 }
 

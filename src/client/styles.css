@@ -64,6 +64,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .notice { padding: .7rem .9rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); margin: 0 0 1rem; max-width: 70ch; }
 .notice.error { border-color: var(--tomato); background: var(--tomato-wash); }
 .notice.ok { border-color: var(--basil); background: var(--basil-wash); }
+.notice.warn { border-color: #9a6a00; background: #fdf3dc; }
 
 /* ---------- shell ---------- */
 .topbar { background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem 1rem; }
@@ -168,3 +169,8 @@ dl.kv dd { overflow-wrap: anywhere; }
 @media (min-width: 1100px) {
   .filters { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ---------- uniforms (Phase 3) ---------- */
+.neg { color: var(--tomato); font-weight: 600; }
+.voided { color: var(--muted); text-decoration: line-through; }
+.field.check { display: flex; align-items: center; gap: .5rem; }
