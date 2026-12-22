@@ -223,9 +223,12 @@
 
   const allowed = (item) => !item.roles || item.roles.indexOf(state.user.role) >= 0;
 
-  // Other client scripts (tl.js) add their menu entry here; a first entry goes before the others. roles: null is everyone.
+  // Other client scripts (tl.js) add their menu entry here; a first entry goes before the others, and an entry given the id
+  // of another one goes right after it. roles: null is everyone.
   function registerNav(item, first) {
-    if (first) NAV.unshift(item); else NAV.push(item);
+    const at = typeof first === 'string' ? NAV.findIndex((n) => n.id === first) : -1;
+    if (at >= 0) NAV.splice(at + 1, 0, item);
+    else if (first === true) NAV.unshift(item); else NAV.push(item);
   }
 
   function showApp() {

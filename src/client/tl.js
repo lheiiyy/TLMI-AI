@@ -434,6 +434,7 @@
       drawEntryGrades();
       drawChecks();
       drawExtensions();
+      if (A.uniformSection) A.uniformSection(slot(v, 'uniforms'), id);
       drawActions();
     }
 
