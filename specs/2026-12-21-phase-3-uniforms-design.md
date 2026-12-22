@@ -70,7 +70,7 @@ Computed, never stored:
    - **Stock:** one row per size: received, issued, returned, on hand. Button **Record delivery** (receive form).
    - **Not returned:** Quit and Failed TLs who still hold uniforms, with store, sizes and close date.
    - **Form check:** the TL Uniform Confirmation answers beside the app's holding for the same TL, with `Match`, `Different` or `Not in app`. Read only (choice B below).
-3. **Admin, Legacy import:** a uniform step after the TL import, using the `uniform_split` review tab that already exists.
+3. **Admin, Uniform import** (new Admin menu item): check, pieces per size, rows with Skip, and commit, after the TL import is committed.
 
 ## 5. Rules
 
@@ -99,8 +99,8 @@ These new entries in the permission table are a halt path, so the build pull req
 
 Runs after the TL import, so each row can link to a `tl_enrollments` record. It is a new batch kind `LEGACY_UNIFORM`: it reads the uniform cell kept in the committed `LEGACY_TL` import rows (`raw.uniform_release`, linked to the enrollment by `created_record_id`) and the UNIFORM_LOG tab of the legacy copy. Validate, the row list, skip and commit work like the TL import (chunked, each source part committed once).
 
-1. **Source of truth: the MASTER_LOG cell** (choice A below). Each part of the cell becomes one `issue` row (`source = LEGACY_IMPORT`). Sizes are normalised: `XL` to XLARGE; `XXL` and `2XLARGE` to XXLARGE. A part with no space between the quantity and the size (`2XL`, `2LARGE`) is read as quantity and size (2 XLARGE, 2 LARGE) and flagged `NO_SPACE` for Admin to confirm. `(DR#)` with no number keeps a blank DR number.
-2. **UNIFORM_LOG only adds detail.** A log row that matches a cell part (same TL, size and quantity) gives that part its date, DR number and issuer. A log row with no matching part goes to `bad_values` as `UNIFORM_LOG_NOT_IN_CELL` for Admin to accept or skip. It is never added on top of the cell.
+1. **Source of truth: the MASTER_LOG cell** (choice A below). Each part of the cell becomes one `issue` row (`source = LEGACY_IMPORT`). Sizes are normalised: `XL` to XLARGE; `XXL` and `2XLARGE` to XXLARGE. A part with no space between the quantity and the size (`2XL`, `2LARGE`) is read as quantity and size (2 XLARGE, 2 LARGE) and stays ready with the note `NO_SPACE`; Admin skips it if the reading is wrong. `(DR#)` with no number keeps a blank DR number.
+2. **UNIFORM_LOG only adds detail.** A log row that matches a cell part (same TL, size and quantity) gives that part its date, DR number and issuer. A log row with no matching part is a not-ready import row `UNIFORM_LOG_NOT_IN_CELL`: Admin skips it, and records it in the app by hand if it is a real issue. It is never added on top of the cell. A cell part that cannot be read is handled the same way.
 3. **Dates:** a part with no log match is dated with the entry date and marked `date estimated` in remarks.
 4. **Issuer:** from the log or MASTER_LOG `ENTRY BY` through the officer name mapping; if none, the Admin who runs the import, with remarks `issuer unknown`.
 5. Reconciliation: pieces imported per size must equal the pieces in the cells, less rows Admin skipped.

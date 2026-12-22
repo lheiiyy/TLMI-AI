@@ -14,7 +14,7 @@ function setupReview(opts = {}) {
   fillTab(ss, 'SETTINGS', L.SETTINGS);
   fillTab(ss, 'SEED_OFFICERS', L.SEED_OFFICERS);
   if (opts.masterLog !== false) fillTab(ss, 'MASTER_LOG', [M.MASTER_LOG_HEADER].concat(opts.masterRows || M.MASTER_LOG_ROWS));
-  if (opts.uniformLog !== false) fillTab(ss, 'UNIFORM_LOG', [M.UNIFORM_LOG_HEADER].concat(M.UNIFORM_LOG_ROWS));
+  if (opts.uniformLog !== false) fillTab(ss, 'UNIFORM_LOG', [M.UNIFORM_LOG_HEADER].concat(opts.uniformRows || M.UNIFORM_LOG_ROWS));
   env.legacy = ss;
   env.review = env.google.addSpreadsheet(REVIEW_ID, 'review');
   env.g('Props').set('LEGACY_COPY_ID', L.LEGACY_ID);

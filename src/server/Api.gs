@@ -19,6 +19,7 @@ const Api = (function () {
       typeof TlService !== 'undefined' ? TlService.methods() : {},
       typeof ImportService !== 'undefined' ? ImportService.methods() : {},
       typeof UniformService !== 'undefined' ? UniformService.methods() : {},
+      typeof UniformImportService !== 'undefined' ? UniformImportService.methods() : {},
     ];
     sources.forEach((s) => Object.keys(s).forEach((k) => { reg[k] = s[k]; }));
     return reg;

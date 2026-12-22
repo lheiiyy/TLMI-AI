@@ -28,6 +28,8 @@ const EXPECTED = {
   'import.get': ['A'],
   'import.rows.list': ['A'],
   'import.rows.skip': ['A'],
+  'import.uniforms.commit': ['A'],
+  'import.uniforms.validate': ['A'],
   'import.validate': ['A'],
   'importReview.get': ['A'],
   'importReview.run': ['A'],

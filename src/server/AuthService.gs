@@ -49,6 +49,7 @@ const AuthService = (function () {
     'tl.uniform.log': ALL, 'tl.uniform.issue': ALL, 'tl.uniform.return': ALL,
     'uniform.stock': ALL, 'uniform.notReturned': ALL, 'uniform.receive': ALL,
     'uniform.void': [SUPERVISOR, MANAGER, SENIOR, ADMIN],
+    'import.uniforms.validate': [ADMIN], 'import.uniforms.commit': [ADMIN],
     'import.validate': [ADMIN], 'import.get': [ADMIN], 'import.rows.list': [ADMIN], 'import.rows.skip': [ADMIN], 'import.commit': [ADMIN],
     'audit.list': [SENIOR, ADMIN],
     'history.get': [ADMIN],

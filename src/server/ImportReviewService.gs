@@ -60,12 +60,12 @@ const ImportReviewService = (function () {
     if (!values || !values.length) return [];
     const head = values[0].map(headerKey);
     const col = (name) => head.indexOf(name);
-    const idx = { ts: col('TIMESTAMP'), name: col('FULL NAME'), store: col('MOTHER STORE'), size: col('SIZE'), qty: col('QUANTITY'), dr: col('DR #'), by: col('GIVEN BY') };
+    const idx = { ts: col('TIMESTAMP'), key: col('TL KEY'), name: col('FULL NAME'), store: col('MOTHER STORE'), size: col('SIZE'), qty: col('QUANTITY'), dr: col('DR #'), by: col('GIVEN BY') };
     const at = (r, i) => (i >= 0 ? tidy(r[i]) : '');
     const rows = [];
     values.slice(1).forEach((r, i) => {
       if (isBlankRow(r)) return;
-      rows.push({ row: i + 2, ts: at(r, idx.ts), name: at(r, idx.name), store: at(r, idx.store), size: at(r, idx.size), qty: at(r, idx.qty), dr: at(r, idx.dr), by: at(r, idx.by) });
+      rows.push({ row: i + 2, ts: at(r, idx.ts), key: at(r, idx.key), name: at(r, idx.name), store: at(r, idx.store), size: at(r, idx.size), qty: at(r, idx.qty), dr: at(r, idx.dr), by: at(r, idx.by) });
     });
     return rows;
   }
@@ -346,5 +346,5 @@ const ImportReviewService = (function () {
 
   // Shared with ImportService: the same reading of the legacy copy and of the confirmed aliases, so that the validation
   // maps names exactly as the review did.
-  return { methods: methods, sourceIds: sourceIds, readMasterLog: readMasterLog, readAliases: readAliases };
+  return { methods: methods, sourceIds: sourceIds, readMasterLog: readMasterLog, readUniformLog: readUniformLog, readAliases: readAliases };
 })();
