@@ -220,7 +220,7 @@ test('every record the seed creates has its own audit row, with the same event n
   assert.equal(byEvent['MASTER.REGION.CREATED'], 2);
   assert.equal(byEvent['MASTER.STATION.CREATED'], 6);
   assert.equal(byEvent['LOCATION.CREATED'], 4);
-  assert.equal(byEvent['LOOKUP.CREATED'], 6);
+  assert.equal(byEvent['LOOKUP.CREATED'], 13); // 6 Phase 1 and 2, plus 1 uniform item and 6 uniform sizes (Phase 3)
   assert.equal(byEvent['COMPONENT.CREATED'], 10);
   assert.equal(byEvent['SETTING.CHANGED'], 9);
   assert.equal(byEvent['USER.CREATED'], 2);
