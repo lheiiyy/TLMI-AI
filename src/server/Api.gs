@@ -18,6 +18,7 @@ const Api = (function () {
       typeof PersonService !== 'undefined' ? PersonService.methods() : {},
       typeof TlService !== 'undefined' ? TlService.methods() : {},
       typeof ImportService !== 'undefined' ? ImportService.methods() : {},
+      typeof UniformService !== 'undefined' ? UniformService.methods() : {},
     ];
     sources.forEach((s) => Object.keys(s).forEach((k) => { reg[k] = s[k]; }));
     return reg;

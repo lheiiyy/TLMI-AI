@@ -391,7 +391,8 @@ test('a correction never changes or deletes the row it corrects (entry grade and
 test('every role against every new method matches the permission table', () => {
   const env = setupTl();
   const table = env.plain(env.g('AuthService').PERMISSIONS);
-  const methods = Object.keys(table).filter((m) => m.startsWith('tl.') || m.startsWith('persons.'));
+  // Phase 2 methods only; the Phase 3 uniform methods have their own test in uniform.test.js.
+  const methods = Object.keys(table).filter((m) => (m.startsWith('tl.') && !m.startsWith('tl.uniform.')) || m.startsWith('persons.'));
   assert.equal(methods.length, 15);
   const ROLE = { 'Training Officer': 'officer', 'Training Supervisor': 'supervisor', 'Training Manager': 'manager', 'Senior Training Manager': 'senior', Admin: 'admin' };
   for (const m of methods) {

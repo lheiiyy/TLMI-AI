@@ -554,6 +554,7 @@ const TlService = (function () {
       id: x.id, kind: 'EXTENSION', at: x.created_at, by: x.created_by, extension_no: x.extension_no, old_deadline: x.old_deadline, new_deadline: x.new_deadline, reason: x.reason,
     }));
     snap.officers.forEach((o) => items.push({ id: o.id, kind: 'OFFICER', at: o.created_at, by: o.created_by, user_id: o.user_id, retake_no: o.retake_no }));
+    if (typeof UniformService !== 'undefined') UniformService.historyItems(p.id).forEach((u) => items.push(u));
     items.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)));
     const size = p.page_size === undefined ? MAX_PAGE : p.page_size;
     if (!Number.isInteger(size) || size < 1 || size > MAX_PAGE) throw bad('page_size', 'RANGE', 'page_size must be 1 to ' + MAX_PAGE + '.');

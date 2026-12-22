@@ -19,7 +19,7 @@
 - `type` enum: `issue`, `return`, `receive`, `void`. `source` enum: `APP`, `LEGACY_IMPORT`, `OPENING_COUNT`.
 - Lookup categories `uniform_item` (seed: `TL polo shirt`) and `uniform_size` (seed in this order: `XSMALL`, `SMALL`, `MEDIUM`, `LARGE`, `XLARGE`, `XXLARGE`), all `is_system: true`.
 - Audit events: `UNIFORM.ISSUED`, `UNIFORM.RETURNED`, `UNIFORM.RECEIVED`, `UNIFORM.VOIDED`, `IMPORT.UNIFORM.VALIDATED`, `IMPORT.UNIFORM.COMMITTED`.
-- `qty` 1 to 20. `txn_date` not after today; for `issue` and `return` not before the enrollment's `entry_date`.
+- `qty` 1 to 20 for `issue` and `return`, 1 to 1000 for `receive`. `txn_date` not after today; for `issue` and `return` not before the enrollment's `entry_date`.
 - Every write: one transaction under the lock, one audit row, then `touch()` so cached lists refresh.
 - Nothing writes to the legacy copy, the review sheet, MASTER_LOG, the Google Form or its response sheet.
 - New `PERMISSIONS` entries go into `tests/unit/permissions-table.test.js` in the same commit; the pull request that adds them gets `merge:leo` (they are not in a Phase 1 or 2 spec).

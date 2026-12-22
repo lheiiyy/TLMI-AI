@@ -209,7 +209,7 @@ const Schema = (function () {
         tl_enrollment_id: { type: 'text', max: 40 },
         item: { type: 'text', required: true, max: 100 },
         size: { type: 'text', required: true, max: 100 },
-        qty: { type: 'int', required: true, min: 1, max: 20 },
+        qty: { type: 'int', required: true, min: 1, max: 1000 }, // 20 at most for issue and return (UniformService)
         dr_no: { type: 'text', max: 50 },
         txn_date: { type: 'date', required: true },
         user_id: { type: 'text', required: true, ref: 'users' },
