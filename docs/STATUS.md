@@ -44,5 +44,5 @@ Checked in Node with the fake Google services, on an in-memory copy of the live 
 
 ## Next
 
-- Phase 3 uniforms: design and build plan merged on Leo's word (#41, merge commit `67a15a4`; branch `claude/phase-3-uniforms-design` left for Leo to delete). Pull request I (Tasks 1 to 3: table, rules, service, permissions) in review with `merge:leo`; next J (screens), K (legacy import), L (form check, docs).
+- Phase 3 uniforms: design and build plan merged on Leo's word (#41, merge commit `67a15a4`; branch `claude/phase-3-uniforms-design` left for Leo to delete). Pull request I (#42, Tasks 1 to 3: table, rules, service, permissions) merged on Leo's word, merge commit `b82169c`. J (#43, screens) and K (Task 5, legacy uniform import, `merge:leo`) in review; next L (form check, docs).
 - The rehearsal on TEST and gate G2 ([docs/G2-CHECKLIST.md](G2-CHECKLIST.md)). Deployment and the LIVE run are the owner's. The import runs before anybody enrolls a Team Leader in the app on that environment.

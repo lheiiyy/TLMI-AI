@@ -97,3 +97,13 @@ widthly('not returned lists the quit invented TL', async (page) => {
   await expect(table).toContainText('2 MEDIUM');
   await expect(table).not.toContainText('Lim');
 });
+
+widthly('uniform import is Admin only and says when the TL import is not committed', async (page) => {
+  await signInAs(page, 'officer');
+  await expect(page.locator('[data-nav="uniform-import"]')).toHaveCount(0);
+  await page.click('#signout');
+  await signInAs(page, 'admin');
+  await nav(page, 'uniform-import');
+  await page.click('[data-view="uniform-import"] [data-slot="validate"]');
+  await expect(page.locator('[data-view="uniform-import"] [data-slot="message"]')).toContainText('committed Team Leader import');
+});

@@ -517,9 +517,10 @@ const ImportService = (function () {
     };
   }
 
-  function needBatch(reader, id) {
+  // kinds: the batch kinds the caller accepts (default LEGACY_TL). The row list and skip also take a LEGACY_UNIFORM batch.
+  function needBatch(reader, id, kinds) {
     const b = reader.get('import_batches', id);
-    if (!b || b.kind !== KIND) throw Errors.notFound('Import batch not found.');
+    if (!b || (kinds || [KIND]).indexOf(b.kind) < 0) throw Errors.notFound('Import batch not found.');
     return b;
   }
 
@@ -583,15 +584,16 @@ const ImportService = (function () {
 
   function get(ctx, p) {
     const latest = latestBatch(Repository);
-    const b = p.import_id ? needBatch(Repository, p.import_id) : latest;
+    const b = p.import_id ? needBatch(Repository, p.import_id, [KIND, 'LEGACY_UNIFORM']) : latest;
     if (!b) return { batch: null, counts: null, reconciliation: null };
+    if (b.kind === 'LEGACY_UNIFORM') return UniformImportService.view(b);
     const rows = reconcileRows(Repository, b.id);
     const rec = reconcile(b, rows);
     return { batch: batchView(b, latest), counts: { by_result: rec.by_result, by_issue: rec.by_issue }, reconciliation: rec };
   }
 
   function rowsList(ctx, p) {
-    needBatch(Repository, p.import_id);
+    needBatch(Repository, p.import_id, [KIND, 'LEGACY_UNIFORM']);
     const rows = Repository.all('import_rows').filter((r) => r.import_id === p.import_id).map(rowView);
     const res = Lists.run(rows, p, { filters: ['result'], search: ['full_name', 'issue_codes'], sortable: ['source_row'], defaultSort: 'source_row' });
     return Api.paged(res.items.map((r) => { const c = Object.assign({}, r); delete c.issue_codes; return c; }), res.page);
@@ -604,7 +606,7 @@ const ImportService = (function () {
       const row = uow.get('import_rows', p.id);
       if (!row) throw Errors.notFound();
       uow.update('import_rows', p.id, {}, { expectedVersion: p.row_version, actor: actorOf(ctx) });
-      const batch = needBatch(uow, row.import_id);
+      const batch = needBatch(uow, row.import_id, [KIND, 'LEGACY_UNIFORM']);
       if (batch.status !== 'Validated' && batch.status !== 'Committing') {
         throw Errors.validation([{ path: 'id', code: 'STATE', message: 'Only a row of the latest validated batch can be skipped.' }]);
       }
