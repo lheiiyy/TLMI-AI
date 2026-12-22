@@ -74,6 +74,9 @@ const EXPECTED = {
   'tl.recordEntryGrade': ['O', 'S', 'M', 'Sr', 'A'],
   'tl.returnToProbation': ['S', 'M', 'Sr'],
   'tl.update': ['O', 'S', 'M', 'Sr', 'A'],
+  'tl.uniform.issue': ['O', 'S', 'M', 'Sr', 'A'],
+  'tl.uniform.log': ['O', 'S', 'M', 'Sr', 'A'],
+  'tl.uniform.return': ['O', 'S', 'M', 'Sr', 'A'],
   'users.clearCooldown': ['A'],
   'users.create': ['A'],
   'users.deactivate': ['A'],
@@ -82,6 +85,10 @@ const EXPECTED = {
   'users.reactivate': ['A'],
   'users.resetPassword': ['A'],
   'users.update': ['A'],
+  'uniform.notReturned': ['O', 'S', 'M', 'Sr', 'A'],
+  'uniform.receive': ['O', 'S', 'M', 'Sr', 'A'],
+  'uniform.stock': ['O', 'S', 'M', 'Sr', 'A'],
+  'uniform.void': ['S', 'M', 'Sr', 'A'],
 };
 
 test('PERMISSIONS equals the expected map', () => {

@@ -77,6 +77,8 @@ const SeedService = (function () {
       };
       LOCATION_TYPES.forEach((t, i) => addLookup('location_type', t[0], t[1], i + 1));
       addLookup('tl_close_reason', 'Disqualified', true, 1);
+      addLookup('uniform_item', 'TL polo shirt', true, 1);
+      Schema.UNIFORM_SIZES.forEach((s, i) => addLookup('uniform_size', s, true, i + 1));
 
       // 4. stations
       STATIONS.forEach((name) => {

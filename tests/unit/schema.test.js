@@ -9,10 +9,11 @@ const PHASE_1 = ['brands', 'regions', 'locations', 'stations', 'lookups', 'asses
 // Phase 2 part 2B adds the Team Leader tables (Phase 2 spec section 5).
 const PHASE_2B = ['persons', 'person_aliases', 'tl_enrollments', 'assessments', 'tl_extensions', 'tl_certifying_officers',
   'status_history', 'import_rows'];
+const PHASE_3 = ['uniform_transactions'];
 
-test('Phase 1 defines its twelve tables of spec section 7, and part 2B adds exactly eight', () => {
+test('Phase 1 defines its twelve tables of spec section 7, part 2B adds exactly eight, Phase 3 adds one', () => {
   const { g, plain } = loadServer();
-  assert.deepEqual(plain(g('Schema').names()).sort(), PHASE_1.concat(PHASE_2B).sort());
+  assert.deepEqual(plain(g('Schema').names()).sort(), PHASE_1.concat(PHASE_2B, PHASE_3).sort());
 });
 
 test('every table has id first and its profile columns last', () => {

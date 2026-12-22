@@ -143,19 +143,34 @@ const ImportRules = (function () {
     return { issue: 'OUT_OF_RANGE' };
   }
 
-  // "3 SMALL | 1 LARGE", "1 XLARGE (DR#700003248)". A part that cannot be read goes to issues.
+  // "3 SMALL | 1 LARGE", "1 XLARGE (DR#700003248)", "2XL" (no space: read as 2 XLARGE, flagged NO_SPACE).
+  // The DR part may repeat "DR" or carry an RS prefix: "(DR#DR700003240)", "(DR#RS# 213047)". "(DR#)" gives no DR number.
+  // A part that cannot be read goes to issues.
   function splitUniform(cell) {
     const items = [];
     const issues = [];
     String(cell === undefined || cell === null ? '' : cell).split('|').map(tidy).filter((p) => p !== '').forEach((part) => {
-      const m = /^(\d+)\s+([A-Za-z0-9]+)(?:\s*\(?\s*DR\s*#?\s*(\d+)\s*\)?)?$/i.exec(part);
+      let m = /^(\d+)\s+([A-Za-z0-9]+)\s*(.*)$/.exec(part);
+      let flag = '';
+      if (!m) {
+        m = /^(\d)([A-Za-z]+[A-Za-z0-9]*)\s*(.*)$/.exec(part);
+        if (m) flag = 'NO_SPACE';
+      }
       if (!m) { issues.push({ part: part, code: 'UNREADABLE' }); return; }
+      const rest = m[3].replace(/[()]/g, ' ').trim();
+      let drNo = '';
+      if (rest !== '') {
+        const d = /^DR\s*#?\s*(.*)$/i.exec(rest);
+        if (!d) { issues.push({ part: part, code: 'UNREADABLE' }); return; }
+        drNo = d[1].replace(/^DR\s*#?/i, '').replace(/[\s#]/g, '').toUpperCase();
+      }
       const qty = Number(m[1]);
-      const size = m[2].toUpperCase();
-      if (SIZES.indexOf(size) < 0) { issues.push({ part: part, code: 'UNKNOWN_SIZE' }); return; }
+      const sz = UniformRules.normalizeSize(m[2]);
+      if (!sz.size) { issues.push({ part: part, code: 'UNKNOWN_SIZE' }); return; }
       if (qty < 1) { issues.push({ part: part, code: 'BAD_QUANTITY' }); return; }
-      const item = { qty: qty, size: size };
-      if (m[3]) item.drNo = m[3];
+      const item = { qty: qty, size: sz.size };
+      if (drNo) item.drNo = drNo;
+      if (flag) item.flag = flag;
       items.push(item);
     });
     return { items: items, issues: issues };

@@ -39,7 +39,7 @@ One row per transaction. Append-only like `assessments`: no row is ever edited; 
 | `tl_enrollment_id` | ref `tl_enrollments` | Required for `issue` and `return`; blank for `receive`; copied from the voided row for `void` |
 | `item` | text, value of an active lookup in category `uniform_item` | Required. Seeded with one item: `TL polo shirt` |
 | `size` | text, value of an active lookup in category `uniform_size` | Required. Seeded: XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE |
-| `qty` | integer 1 to 20 | Required (copied from the voided row for `void`) |
+| `qty` | integer | Required: 1 to 20 for `issue` and `return`, 1 to 1000 for `receive` (a delivery or a shelf count); copied from the voided row for `void` |
 | `dr_no` | text, 50 | Optional. DR number for `issue`; delivery reference for `receive` |
 | `txn_date` | date | Required; not in the future; for `issue`/`return` not before the entry date |
 | `user_id` | ref `users` | Who gave or received the uniforms. Defaults to the signed-in user |

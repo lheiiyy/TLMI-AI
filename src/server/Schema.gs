@@ -11,6 +11,9 @@ const Schema = (function () {
   const TL_STATUSES = ['Entry', 'Probationary', 'Certification check', 'Certified', 'Extended', 'Failed', 'Quit', 'Promoted'];
   const TL_OPEN_STATUSES = ['Entry', 'Probationary', 'Certification check', 'Extended'];
   const IMPORT_ROW_RESULTS = ['READY', 'NOT_READY', 'SKIPPED', 'COMMITTED', 'ALREADY_COMMITTED'];
+  const UNIFORM_TYPES = ['issue', 'return', 'receive', 'void'];
+  const UNIFORM_SOURCES = ['APP', 'LEGACY_IMPORT', 'OPENING_COUNT'];
+  const UNIFORM_SIZES = ['XSMALL', 'SMALL', 'MEDIUM', 'LARGE', 'XLARGE', 'XXLARGE'];
 
   const TABLES = {
     brands: {
@@ -198,6 +201,25 @@ const Schema = (function () {
         retake_no: { type: 'int', required: true },
       },
     },
+    // Phase 3 (spec 2026-12-21 section 3). A wrong row is cancelled by a `void` row (supersedes_id), never edited.
+    uniform_transactions: {
+      idPrefix: 'UNF-', idWidth: 6, profile: 'APP', history: 'A', appendOnly: true,
+      fields: {
+        type: { type: 'text', required: true, enum: UNIFORM_TYPES },
+        tl_enrollment_id: { type: 'text', max: 40 },
+        item: { type: 'text', required: true, max: 100 },
+        size: { type: 'text', required: true, max: 100 },
+        qty: { type: 'int', required: true, min: 1, max: 1000 }, // 20 at most for issue and return (UniformService)
+        dr_no: { type: 'text', max: 50 },
+        txn_date: { type: 'date', required: true },
+        user_id: { type: 'text', required: true, ref: 'users' },
+        remarks: { type: 'text', max: 500 },
+        source: { type: 'text', required: true, enum: UNIFORM_SOURCES },
+        import_row_id: { type: 'text', max: 40 },
+        supersedes_id: { type: 'text', max: 40 },
+        correction_reason: { type: 'text', max: 500 },
+      },
+    },
     status_history: {
       idPrefix: 'HIS-', idWidth: 6, profile: 'APP', history: 'A', appendOnly: true,
       stamp: { at: 'at', by: 'user_id' },
@@ -230,7 +252,7 @@ const Schema = (function () {
     import_batches: {
       idPrefix: 'IMP-', idWidth: 4, profile: 'MUT', history: 'F',
       fields: {
-        kind: { type: 'text', required: true, enum: ['SEED', 'IMPORT_REVIEW', 'LEGACY_TL'] },
+        kind: { type: 'text', required: true, enum: ['SEED', 'IMPORT_REVIEW', 'LEGACY_TL', 'LEGACY_UNIFORM'] },
         status: { type: 'text', required: true, enum: ['Running', 'Done', 'Failed', 'Validated', 'Committing', 'Committed', 'Superseded'] },
         source_row_count: { type: 'int' },
         counts: { type: 'json' },
@@ -299,6 +321,7 @@ const Schema = (function () {
     ROLES: ROLES,
     TL_STATUSES: TL_STATUSES,
     TL_OPEN_STATUSES: TL_OPEN_STATUSES,
+    UNIFORM_SIZES: UNIFORM_SIZES,
     table: table,
     names() { return Object.keys(TABLES); },
     columns: columns,

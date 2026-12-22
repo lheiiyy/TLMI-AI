@@ -44,5 +44,5 @@ Checked in Node with the fake Google services, on an in-memory copy of the live 
 
 ## Next
 
-- Phase 3 uniforms: Leo approved the design choices on 2026-12-22 (A1, B1, C2). Design [specs/2026-12-21-phase-3-uniforms-design.md](../specs/2026-12-21-phase-3-uniforms-design.md) and build plan [plans/2026-12-22-phase-3-uniforms-build-plan.md](../plans/2026-12-22-phase-3-uniforms-build-plan.md) wait for Leo's merge; then pull requests I to L.
+- Phase 3 uniforms: design and build plan merged on Leo's word (#41, merge commit `67a15a4`; branch `claude/phase-3-uniforms-design` left for Leo to delete). Pull request I (Tasks 1 to 3: table, rules, service, permissions) in review with `merge:leo`; next J (screens), K (legacy import), L (form check, docs).
 - The rehearsal on TEST and gate G2 ([docs/G2-CHECKLIST.md](G2-CHECKLIST.md)). Deployment and the LIVE run are the owner's. The import runs before anybody enrolls a Team Leader in the app on that environment.
