@@ -9,6 +9,7 @@
 - Phase 2 spec, plan and working agreement merged (#9 `b4fbf88`); automation prompts (#10 `45ae807`); STATUS (#8 `78ab694`); #18 `d632749`.
 - Phase 2 pull request E merged (#20 `31ebec0`): Employee ID and password sign-in. Spec §4 amendment merged (#21 `ea9b15b`).
 - Phase 2 pull request F merged (#24 `513a6fd`): Team Leader tables, rules, `tl.*` and `persons.*` methods.
+- PR #39 (docs: standalone app) merged on Leo's word, merge commit `79e9202`; branch `claude/standalone-stopgap` left for Leo to delete.
 - Docs pull request #25 merged (`39a7072`): the hourly Code task.
 - Phase 2 pull request G merged (#30 `5e0f136`): Team Leader screens, `App.registerNav`, invented records in the dev environment, browser tests. Its two open questions were decided by the Reviewer on #30: no deadline preview (the deadline is shown after saving), and the signed-in user is the one certifying officer.
 - Phase 2 pull request H merged (#33 `8e13842`; issue #31, plan Tasks 15 to 18): proposed name parts and decision words in the import review; `import.validate`, `import.get`, `import.rows.list`, `import.rows.skip`, `import.commit` (Admin only) with chunked, idempotent commit and reconciliation; the Legacy import screen; [docs/G2-CHECKLIST.md](G2-CHECKLIST.md); the rehearsal and LIVE steps in [docs/SETUP.md](SETUP.md) section 9. A certification grade with no DATE CERTIFIED is not imported and gives the warning `CERT_GRADE_NO_DATE` (spec §10.5, Reviewer's decision on #33).
@@ -43,4 +44,5 @@ Checked in Node with the fake Google services, on an in-memory copy of the live 
 
 ## Next
 
+- Phase 3 uniforms: Leo approved the design choices on 2026-12-22 (A1, B1, C2). Design [specs/2026-12-21-phase-3-uniforms-design.md](../specs/2026-12-21-phase-3-uniforms-design.md) and build plan [plans/2026-12-22-phase-3-uniforms-build-plan.md](../plans/2026-12-22-phase-3-uniforms-build-plan.md) wait for Leo's merge; then pull requests I to L.
 - The rehearsal on TEST and gate G2 ([docs/G2-CHECKLIST.md](G2-CHECKLIST.md)). Deployment and the LIVE run are the owner's. The import runs before anybody enrolls a Team Leader in the app on that environment.
