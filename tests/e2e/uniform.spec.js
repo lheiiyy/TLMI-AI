@@ -107,3 +107,10 @@ widthly('uniform import is Admin only and says when the TL import is not committ
   await page.click('[data-view="uniform-import"] [data-slot="validate"]');
   await expect(page.locator('[data-view="uniform-import"] [data-slot="message"]')).toContainText('committed Team Leader import');
 });
+
+widthly('form check shows the server message when the form sheet is not set', async (page) => {
+  await signInAs(page, 'officer');
+  await nav(page, 'uniforms');
+  await page.click('[data-utab="form-check"]');
+  await expect(page.locator('[data-slot="form-check-message"]')).toContainText('UNIFORM_FORM_SHEET_ID');
+});

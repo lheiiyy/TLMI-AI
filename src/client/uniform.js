@@ -1,5 +1,5 @@
 // Uniform screens (Phase 3 spec 2026-12-21 section 4): the Uniforms section of a Team Leader record and the Uniforms page
-// (stock, not returned). They call only Api. Counts are the server's values; the browser computes none of them. Text from
+// (stock, not returned, form check). They call only Api. Counts are the server's values; the browser computes none of them. Text from
 // the server goes into the page with textContent (through App.h). The Void button shows for Supervisor and up, but the
 // server checks the role on every call.
 (function () {
@@ -176,6 +176,7 @@
       v.querySelectorAll('[data-utab]').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
       v.querySelectorAll('[data-upane]').forEach((p) => { p.hidden = p.getAttribute('data-upane') !== which; });
       if (which === 'not-returned') loadNotReturned();
+      if (which === 'form-check') loadFormCheck();
     }));
 
     function drawStock(rows) {
@@ -207,6 +208,25 @@
           { label: 'Closed on', key: 'closed_on' }, { label: 'Uniforms held', value: (r) => holdingText(r.holding, L.sizes) },
         ], rows, 'Every Team Leader who quit or failed has returned their uniforms.'));
       } catch (e) { setMessage(msg, 'error', errText(e)); }
+    }
+
+    // The TL Uniform Confirmation answers beside the app (read only). An officer fixes a difference on the TL record.
+    async function loadFormCheck() {
+      const box = slot(v, 'form-check');
+      clear(box);
+      box.appendChild(h('h2', {}, 'Form check'));
+      box.appendChild(h('p', { class: 'count' }, 'Answers from the TL Uniform Confirmation form beside what the app records. Nothing here changes the form or the app.'));
+      const note = h('div', { role: 'status', 'data-slot': 'form-check-message' });
+      box.appendChild(note);
+      try {
+        const rows = (await Api.call('uniform.formCheck', {})).rows;
+        box.appendChild(grid([
+          { label: 'Team Leader', key: 'form_name' }, { label: 'Store', key: 'form_store' },
+          { label: 'Form says', value: (r) => holdingText(r.form_sizes, L.sizes) },
+          { label: 'App records', value: (r) => (r.tl_enrollment_id ? holdingText(r.app_holding, L.sizes) : '') },
+          { label: 'Result', value: (r) => h('span', { class: r.result === 'Match' ? '' : 'neg', 'data-result': r.result }, r.result) },
+        ], rows, 'No answers yet.'));
+      } catch (e) { setMessage(note, 'error', errText(e)); }
     }
 
     slot(v, 'receive').addEventListener('click', () => openForm(slot(v, 'receive-form'), {

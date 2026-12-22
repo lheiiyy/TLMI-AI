@@ -47,7 +47,7 @@ const AuthService = (function () {
     'tl.returnToProbation': [SUPERVISOR, MANAGER, SENIOR], 'tl.promote': [SUPERVISOR, MANAGER, SENIOR],
     // Phase 3 uniforms (spec 2026-12-21 section 6).
     'tl.uniform.log': ALL, 'tl.uniform.issue': ALL, 'tl.uniform.return': ALL,
-    'uniform.stock': ALL, 'uniform.notReturned': ALL, 'uniform.receive': ALL,
+    'uniform.stock': ALL, 'uniform.notReturned': ALL, 'uniform.receive': ALL, 'uniform.formCheck': ALL,
     'uniform.void': [SUPERVISOR, MANAGER, SENIOR, ADMIN],
     'import.uniforms.validate': [ADMIN], 'import.uniforms.commit': [ADMIN],
     'import.validate': [ADMIN], 'import.get': [ADMIN], 'import.rows.list': [ADMIN], 'import.rows.skip': [ADMIN], 'import.commit': [ADMIN],

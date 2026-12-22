@@ -132,6 +132,48 @@ const UniformService = (function () {
     return { rows: rows };
   }
 
+  // ---- form check (spec section 8): the TL Uniform Confirmation answers beside the app, read only -------------------
+  const FORM_TAB = 'TL_UNIFORM_RESULT';
+  const FORM_COLS = { name: 'TEAM LEADER', recordStore: 'STORE SA RECORD', fixedStore: 'TAMANG STORE', sizes: ['SIZE 1', 'SIZE 2', 'SIZE 3', 'SIZE 4'] };
+
+  function formCheck() {
+    const id = Props.get('UNIFORM_FORM_SHEET_ID');
+    if (!id) throw Errors.configMissing('UNIFORM_FORM_SHEET_ID');
+    const values = Repository.readExternal(id, FORM_TAB) || [];
+    if (!values.length) return { rows: [] };
+    const head = values[0].map((h) => String(h).trim().toUpperCase());
+    const col = (name) => head.indexOf(name);
+    const cell = (r, i) => (i >= 0 && r[i] !== undefined && r[i] !== null ? String(r[i]).trim() : '');
+    const norm = (s) => ImportRules.normalizeName(s);
+    // Every person by every name they are known by: the display name and the NAME aliases.
+    const byName = {};
+    const add = (n, pid) => { const k = norm(n); if (k) (byName[k] = byName[k] || new Set()).add(pid); };
+    Repository.all('persons').forEach((p) => add(PersonService.displayName(p), p.id));
+    Repository.all('person_aliases').forEach((a) => { if (a.alias_type === 'NAME') add(a.value, a.person_id); });
+    const enr = Repository.all('tl_enrollments');
+    const stores = {};
+    Repository.all('locations').forEach((l) => { stores[l.id] = l.name; });
+    const all = Repository.all(TABLE);
+    const rows = values.slice(1).filter((r) => cell(r, col(FORM_COLS.name)) !== '').map((r) => {
+      const formName = cell(r, col(FORM_COLS.name));
+      const formStore = cell(r, col(FORM_COLS.fixedStore)) || cell(r, col(FORM_COLS.recordStore));
+      const formSizes = {};
+      FORM_COLS.sizes.forEach((s) => {
+        const sz = UniformRules.normalizeSize(cell(r, col(s)));
+        if (sz.size) formSizes[sz.size] = (formSizes[sz.size] || 0) + 1;
+      });
+      const persons = byName[norm(formName)] ? Array.from(byName[norm(formName)]) : [];
+      const mine = enr.filter((e) => persons.indexOf(e.person_id) >= 0)
+        .sort((a, b) => (a.entry_date < b.entry_date ? 1 : -1));
+      const e = mine.find((x) => norm(stores[x.mother_location_id]) === norm(formStore)) || mine[0];
+      if (!e) return { form_name: formName, form_store: formStore, form_sizes: formSizes, tl_enrollment_id: '', app_holding: {}, result: 'Not in app' };
+      const holding = UniformRules.holding(all, e.id);
+      const same = JSON.stringify(Object.keys(holding).sort().map((k) => [k, holding[k]])) === JSON.stringify(Object.keys(formSizes).sort().map((k) => [k, formSizes[k]]));
+      return { form_name: formName, form_store: formStore, form_sizes: formSizes, tl_enrollment_id: e.id, app_holding: holding, result: same ? 'Match' : 'Different' };
+    });
+    return { rows: rows };
+  }
+
   // Uniform rows of one enrollment for TL History (tl.history).
   function historyItems(id) {
     return Repository.all(TABLE).filter((r) => r.tl_enrollment_id === id).map((r) => ({
@@ -168,6 +210,7 @@ const UniformService = (function () {
       },
       'uniform.stock': { kind: 'R', params: {}, handler: stockView },
       'uniform.notReturned': { kind: 'R', params: {}, handler: notReturned },
+      'uniform.formCheck': { kind: 'R', params: {}, handler: formCheck },
     };
   }
 

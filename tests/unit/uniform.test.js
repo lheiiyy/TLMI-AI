@@ -133,7 +133,7 @@ test('every role against every uniform method matches the permission table', () 
   const env = setupUniform();
   const table = env.plain(env.g('AuthService').PERMISSIONS);
   const methods = Object.keys(table).filter((m) => m.startsWith('tl.uniform.') || m.startsWith('uniform.'));
-  assert.equal(methods.length, 7);
+  assert.equal(methods.length, 8);
   const ROLE = { 'Training Officer': 'officer', 'Training Supervisor': 'supervisor', 'Training Manager': 'manager', 'Senior Training Manager': 'senior', Admin: 'admin' };
   for (const m of methods) {
     for (const [roleName, key] of Object.entries(ROLE)) {
