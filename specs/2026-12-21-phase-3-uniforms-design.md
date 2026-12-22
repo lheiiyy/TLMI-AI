@@ -1,6 +1,6 @@
 # Phase 3: Uniforms (design draft)
 
-Status: **draft for Leo's approval** (2026-12-21). No app code is written until Leo approves this design.
+Status: **choices approved by Leo on 2026-12-22** ("Approve picks": A1, B1, C2). App code starts once Leo merges the pull request that carries this design and its build plan ([plans/2026-12-22-phase-3-uniforms-build-plan.md](../plans/2026-12-22-phase-3-uniforms-build-plan.md)).
 
 Module M4 in [docs/PLAN.md](../docs/PLAN.md). Rules: RULE-108 and DECISIONS item 11 (one row per transaction; a repeated DR number, item and size warns, it does not block). Table name and ID prefix are fixed by CLAUDE.md: `uniform_transactions`, `UNF-` (TDMS ENT-063), API name `tl.uniform.log`.
 
@@ -30,29 +30,31 @@ Goal: one place that answers three questions without hand counting:
 
 ## 3. Table `uniform_transactions` (`UNF-`, profile APP)
 
-One row per transaction. Append-only like the other APP tables; a wrong row is voided (section 5.4), never edited.
+One row per transaction. Append-only like `assessments`: no row is ever edited; a wrong row is cancelled by a `void` row (section 5.4). Column names follow docs/DATA-MODEL.md (`type`, `item`, `size`, `qty`, `dr_no`, `txn_date`, `user_id`).
 
 | Column | Type | Rule |
 | --- | --- | --- |
 | `id` | `UNF-000001` | Filled by the code |
-| `type` | enum | `issue`, `return`, `receive` |
-| `tl_enrollment_id` | ref `tl_enrollments` | Required for `issue` and `return`; blank for `receive` |
-| `item_id` | ref `lookups` (category `UNIFORM_ITEM`) | Required. Seeded with one item: `TL polo shirt` |
-| `size_id` | ref `lookups` (category `UNIFORM_SIZE`) | Required. Seeded: XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE |
-| `qty` | integer 1 to 20 | Required |
+| `type` | enum | `issue`, `return`, `receive`, `void` (`void` is a TLMI addition) |
+| `tl_enrollment_id` | ref `tl_enrollments` | Required for `issue` and `return`; blank for `receive`; copied from the voided row for `void` |
+| `item` | text, value of an active lookup in category `uniform_item` | Required. Seeded with one item: `TL polo shirt` |
+| `size` | text, value of an active lookup in category `uniform_size` | Required. Seeded: XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE |
+| `qty` | integer 1 to 20 | Required (copied from the voided row for `void`) |
 | `dr_no` | text, 50 | Optional. DR number for `issue`; delivery reference for `receive` |
 | `txn_date` | date | Required; not in the future; for `issue`/`return` not before the entry date |
 | `user_id` | ref `users` | Who gave or received the uniforms. Defaults to the signed-in user |
 | `remarks` | text, 500 | Optional |
 | `source` | enum | `APP`, `LEGACY_IMPORT`, `OPENING_COUNT` |
 | `import_row_id` | ref `import_rows` | Set for imported rows |
-| `voided_at`, `voided_by`, `void_reason` | | Set only by a void (5.4) |
+| `supersedes_id` | ref `uniform_transactions` | Set only on a `void` row: the row it cancels |
+| `correction_reason` | text, 500 | Required on a `void` row |
 | standard columns | | `created_at`, `created_by`, `updated_at`, `updated_by`, `is_active`, `row_version` |
 
 Computed, never stored:
 
-- **TL holding** = issued minus returned, per size, for one enrollment (voided rows left out).
-- **Stock on hand** = received minus issued plus returned, per size, counting only rows dated on or after the latest opening count (choice C below).
+- **In force:** a row is in force unless a `void` row names it in `supersedes_id`. `void` rows themselves never count.
+- **TL holding** = issued minus returned, per size, for one enrollment, rows in force only.
+- **Stock on hand** = received minus issued plus returned, per size, rows in force only, counting only rows dated on or after that size's latest opening count (a `receive` row with `source = OPENING_COUNT`; choice C2). Before any opening count, every row counts.
 - **Not returned** = enrollments in Quit or Failed with a holding above zero.
 
 ## 4. Screens
@@ -75,7 +77,7 @@ Computed, never stored:
 1. An issue or return needs an open or closed enrollment; any status may receive an issue or make a return.
 2. A return cannot exceed the TL's holding for that size.
 3. A repeated DR number + item + size on `issue` shows a warning and still saves (RULE-108).
-4. **Void:** a Training Supervisor or higher (or Admin) can void a row with a required reason. The row stays, marked voided, and is left out of every count. Audit event `UNIFORM.VOIDED`.
+4. **Void:** a Training Supervisor or higher (or Admin) can cancel a row with a required reason. This writes a `void` row with `supersedes_id`; the cancelled row stays and is left out of every count. A row can be voided once; a `void` row cannot be voided. Audit event `UNIFORM.VOIDED`.
 5. Stock may go below zero; it shows red instead of blocking, because deliveries are sometimes recorded late.
 6. Every write writes `audit_log` (`UNIFORM.ISSUED`, `UNIFORM.RETURNED`, `UNIFORM.RECEIVED`) and shows in TL History.
 
@@ -95,9 +97,9 @@ These new entries in the permission table are a halt path, so the build pull req
 
 ## 7. Legacy import
 
-Runs after the TL import, so each row can link to a `tl_enrollments` record.
+Runs after the TL import, so each row can link to a `tl_enrollments` record. It is a new batch kind `LEGACY_UNIFORM`: it reads the uniform cell kept in the committed `LEGACY_TL` import rows (`raw.uniform_release`, linked to the enrollment by `created_record_id`) and the UNIFORM_LOG tab of the legacy copy. Validate, the row list, skip and commit work like the TL import (chunked, each source part committed once).
 
-1. **Source of truth: the MASTER_LOG cell** (choice A below). Each part of the cell becomes one `issue` row (`source = LEGACY_IMPORT`). Sizes are normalised: `XL` to XLARGE, `2XL`, `XXL`, `2XLARGE` to XXLARGE. `(DR#)` with no number keeps a blank DR number.
+1. **Source of truth: the MASTER_LOG cell** (choice A below). Each part of the cell becomes one `issue` row (`source = LEGACY_IMPORT`). Sizes are normalised: `XL` to XLARGE; `XXL` and `2XLARGE` to XXLARGE. A part with no space between the quantity and the size (`2XL`, `2LARGE`) is read as quantity and size (2 XLARGE, 2 LARGE) and flagged `NO_SPACE` for Admin to confirm. `(DR#)` with no number keeps a blank DR number.
 2. **UNIFORM_LOG only adds detail.** A log row that matches a cell part (same TL, size and quantity) gives that part its date, DR number and issuer. A log row with no matching part goes to `bad_values` as `UNIFORM_LOG_NOT_IN_CELL` for Admin to accept or skip. It is never added on top of the cell.
 3. **Dates:** a part with no log match is dated with the entry date and marked `date estimated` in remarks.
 4. **Issuer:** from the log or MASTER_LOG `ENTRY BY` through the officer name mapping; if none, the Admin who runs the import, with remarks `issuer unknown`.
@@ -109,23 +111,23 @@ The form and its script stay as they are. The app reads the `TL_UNIFORM_RESULT` 
 
 ## 9. Choices for Leo
 
-**A. Legacy uniform import source** (lean: 1)
+**A. Legacy uniform import source** (decided: 1)
 
 1. MASTER_LOG cell is the count; UNIFORM_LOG only adds dates and DR numbers; mismatches go to review. No double counting.
 2. Import both as separate rows. Simple, but most log rows would be counted twice.
 3. Import nothing old; each TL starts from the form answer. Loses the DR history.
 
-**B. Form confirmations** (lean: 1)
+**B. Form confirmations** (decided: 1)
 
 1. Read only "Form check" tab; officers fix differences by hand. No new table.
 2. Save each answer as a record in a new TLMI-only table. Keeps it after the form closes, but adds a table TDMS does not have.
 
-**C. Starting stock** (lean: 2)
+**C. Starting stock** (decided: 2)
 
 1. Import the beginning stock and six deliveries from the UNIFORMS tab (1,070 pieces). On hand then depends on the legacy issue counts, which do not match the hand count.
 2. On go-live day an officer counts the shelf and records one opening count per size. Stock counts from that day. Legacy issues stay as TL history only.
 
-**My calls (tell me if wrong):** one item, `TL polo shirt`, with room for more in the list; sizes XSMALL to XXLARGE; any officer can record a delivery; voids need Supervisor or higher.
+**Also approved with the picks:** one item, `TL polo shirt`, with room for more in the list; sizes XSMALL to XXLARGE; any officer can record a delivery; voids need Supervisor or higher.
 
 ## 10. Build order (after approval)
 
